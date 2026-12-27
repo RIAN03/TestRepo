@@ -1,4 +1,4 @@
-﻿from pydantic import BaseModel, validator
+﻿from pydantic import BaseModel, root_validator
 from typing import List
 
 
@@ -8,7 +8,7 @@ class OrderItem(BaseModel):
     price: float
     quantity: int
 
-    @validator("quantity")
+    @root_validator
     def quantity_must_be_positive(cls, v):
         if v <= 0:
             raise ValueError("Quantity must be greater than zero")
